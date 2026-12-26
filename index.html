@@ -62,7 +62,7 @@ nav a{display:flex;align-items:center;min-height:52px;text-decoration:none;font-
 .wx p{margin-top:8px}.fine{font-size:14px;color:var(--soft)}
 .alert{background:var(--warn);border-radius:12px;padding:14px 16px;margin-bottom:16px}.alert h3{font:700 16px Figtree,sans-serif;margin-bottom:4px}
 .stop{padding-block:22px;border-top:1px solid var(--line)}.plan>h2+.stop{border:0}
-.stop .lab{color:var(--clay);font-weight:600;font-size:15px}.stop h3{font-size:25px;margin:2px 0 6px}
+.stop h3{font-size:25px;margin:2px 0 6px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:14px}
 .shots img{height:230px;border-radius:12px}.shots figcaption{font-size:13px;color:var(--soft);margin-top:4px}figure{margin:0}
 .stop.small{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}.stop.small img{height:76px;border-radius:10px}
@@ -106,62 +106,62 @@ const CREDITS={"birds":["Santa Barbara Bird Sanctuary","https://www.sbbird.org/"
 <script>
 {
 const map=q=>["Map","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)];
-const coffee={k:"small",lab:"Small activity",h:"Coffee shop",img:["coffee"]};
-const home=(lab,h="At home",img)=>({k:"small",lab,h,img:img?[img]:[]});
-const bfast=home("Breakfast","At home","breakfast1");
-const nap=home("","Nap");
-const beach={lab:"Afternoon activity",h:"Beach and pool",img:["cbeach4"]};
-const either={lab:"Afternoon activity",either:1,h:"Beach and pool, or a rainy-day afternoon",img:["cbeach4","blocks3"],caps:["If it’s dry: beach and pool","If it rains: indoors"],p:"Rainy plan: building sets, crafts, reading flashcards and watching time."};
+const coffee={k:"small",h:"Coffee shop",img:["coffee"]};
+const home=(h,img)=>({k:"small",h,img:img?[img]:[]});
+const bfast=home("Breakfast at home","breakfast1");
+const nap=home("Nap");
+const beach={h:"Beach and pool",img:["cbeach4"]};
+const either={either:1,h:"Beach and pool, or a rainy-day afternoon",img:["cbeach4","blocks3"],caps:["If it’s dry: beach and pool","If it rains: indoors"],p:"Rainy plan: building sets, crafts, reading flashcards and watching time."};
 const CARP=0,SB=1,PLACES=["Carpinteria","Santa Barbara"];
 const DAYS=[
 {id:"dec-26",d:"2026-12-26",w:"Saturday",m:"December 26",t:"Seals and Linden Square",img:"bluffs3",at:CARP,sum:"Seal bluff hike, beach and pool, dinner at Linden Square.",stops:[bfast,coffee,
- {lab:"Bigger activity",h:"Seal bluff hike",img:["seal6","bluffs3"],p:"Easy, mostly flat walk along the Carpinteria Bluffs to the harbor seal overlook, about a mile round trip. The beach below is closed December to May to protect the seals, so watch from the overlook. Bring binoculars. The trail crosses train tracks, so hold hands there. No dogs at the overlook.",links:[map("Carpinteria Bluffs Nature Preserve, Bailard Avenue"),["City seal page","https://carpinteriaca.gov/parks-and-recreation/carpinteria-harbor-seal-rookery/"]]},
- home("Lunch"),nap,beach,
- {lab:"Dinner",h:"Linden Square",img:["linden","corazon"],p:"Courtyard of casual food spots at 700 Linden Avenue, including Corazón Cocina Sur, Tina’s Pizza and Third Window Brewing.",links:[map("Linden Square, 700 Linden Ave, Carpinteria"),["Website","https://www.linden-square.com/"]]}]},
+ {h:"Seal bluff hike",img:["seal6","bluffs3"],p:"Easy, mostly flat walk along the Carpinteria Bluffs to the harbor seal overlook, about a mile round trip. The beach below is closed December to May to protect the seals, so watch from the overlook. Bring binoculars. The trail crosses train tracks, so hold hands there. No dogs at the overlook.",links:[map("Carpinteria Bluffs Nature Preserve, Bailard Avenue"),["City seal page","https://carpinteriaca.gov/parks-and-recreation/carpinteria-harbor-seal-rookery/"]]},
+ home("Lunch at home"),nap,beach,
+ {h:"Dinner at Linden Square",img:["linden","corazon"],p:"Courtyard of casual food spots at 700 Linden Avenue, including Corazón Cocina Sur, Tina’s Pizza and Third Window Brewing.",links:[map("Linden Square, 700 Linden Ave, Carpinteria"),["Website","https://www.linden-square.com/"]]}]},
 {id:"dec-27",d:"2026-12-27",w:"Sunday",m:"December 27",t:"Sea Center and craft show",img:"sea2",at:SB,sum:"Sea Center on the pier and the Arts & Crafts Show, beach and pool, then dinner at Padaro Beach Grill.",stops:[bfast,coffee,
- {lab:"Bigger activity",h:"Santa Barbara Sea Center",img:["sea2","wharf5"],p:"Small hands-on aquarium on Stearns Wharf, open 10am to 5pm.",links:[map("Sea Center, 211 Stearns Wharf, Santa Barbara"),["Hours and tickets","https://www.sbnature.org/visit/hours"]]},
- {lab:"Bigger activity",h:"Arts & Crafts Show",img:["craft1","craft2"],p:"Local artists along Cabrillo Boulevard near Stearns Wharf, every Sunday from 10am until about dusk.",links:[map("Santa Barbara Arts and Crafts Show, Cabrillo Blvd"),["Website","https://www.sbaacs.com/"]]},
- home("Lunch"),
+ {h:"Santa Barbara Sea Center",img:["sea2","wharf5"],p:"Small hands-on aquarium on Stearns Wharf, open 10am to 5pm.",links:[map("Sea Center, 211 Stearns Wharf, Santa Barbara"),["Hours and tickets","https://www.sbnature.org/visit/hours"]]},
+ {h:"Arts & Crafts Show",img:["craft1","craft2"],p:"Local artists along Cabrillo Boulevard near Stearns Wharf, every Sunday from 10am until about dusk.",links:[map("Santa Barbara Arts and Crafts Show, Cabrillo Blvd"),["Website","https://www.sbaacs.com/"]]},
+ home("Lunch at home"),
  nap,
  {...beach,img:["statebeach"],caps:["Carpinteria State Beach"]},
- {lab:"Dinner",h:"Padaro Beach Grill",img:["burger"],caps:["Example photo, not from the restaurant"],p:"Casual beachside grill at 3765 Santa Claus Lane. Listings show it closing around 8pm on Sundays. Phone: <a class=\"tel\" href=\"tel:+1-805-566-9800\">805-566-9800</a>.",links:[map("Padaro Beach Grill, 3765 Santa Claus Ln, Carpinteria"),["Website","https://www.padarobeachgrill.com/"]]}]},
+ {h:"Dinner at Padaro Beach Grill",img:["burger"],caps:["Example photo, not from the restaurant"],p:"Casual beachside grill at 3765 Santa Claus Lane. Listings show it closing around 8pm on Sundays. Phone: <a class=\"tel\" href=\"tel:+1-805-566-9800\">805-566-9800</a>.",links:[map("Padaro Beach Grill, 3765 Santa Claus Ln, Carpinteria"),["Website","https://www.padarobeachgrill.com/"]]}]},
 {id:"dec-28",d:"2026-12-28",w:"Monday",m:"December 28",t:"Parrots or gardens",img:"birds",at:SB,sum:"Bird Sanctuary or the Botanic Garden, then steak and Caesar salad at home.",stops:[bfast,coffee,
- {lab:"Bigger activity, option 1",h:"Santa Barbara Bird Sanctuary",img:["birds"],p:"Rescued parrots in a garden setting at 2430 Lillie Avenue, Summerland. Directory listings say 10am to 3:30pm, but I couldn’t confirm Monday hours with the sanctuary, so call first: <a class=\"tel\" href=\"tel:+1-805-565-1807\">805-565-1807</a>.",links:[map("Santa Barbara Bird Sanctuary, 2430 Lillie Ave, Summerland"),["Website","https://www.sbbird.org/"]]},
- {lab:"Bigger activity, option 2",h:"Santa Barbara Botanic Garden",img:["garden4"],p:"Native plants and easy trails, open daily 10am to 5pm. Non-members must reserve a time in advance; the last slot is 4pm.",links:[map("Santa Barbara Botanic Garden"),["Reserve","https://sbbotanicgarden.org/visit/hours-admissions/"]]},
- home("Lunch"),nap,either,
- {lab:"Dinner",h:"At home: flank steak and Caesar salad",img:["caesar"]}]},
+ {h:"Santa Barbara Bird Sanctuary",img:["birds"],p:"Choose this or the Botanic Garden. Rescued parrots in a garden setting at 2430 Lillie Avenue, Summerland. Directory listings say 10am to 3:30pm, but I couldn’t confirm Monday hours with the sanctuary, so call first: <a class=\"tel\" href=\"tel:+1-805-565-1807\">805-565-1807</a>.",links:[map("Santa Barbara Bird Sanctuary, 2430 Lillie Ave, Summerland"),["Website","https://www.sbbird.org/"]]},
+ {h:"Or Santa Barbara Botanic Garden",img:["garden4"],p:"Native plants and easy trails, open daily 10am to 5pm. Non-members must reserve a time in advance; the last slot is 4pm.",links:[map("Santa Barbara Botanic Garden"),["Reserve","https://sbbotanicgarden.org/visit/hours-admissions/"]]},
+ home("Lunch at home"),nap,either,
+ {h:"Dinner at home: flank steak and Caesar salad",img:["caesar"]}]},
 {id:"dec-29",d:"2026-12-29",w:"Tuesday",m:"December 29",t:"Train to Santa Barbara",img:"station",at:SB,sum:"Amtrak into town for Melville wine and McConnell’s ice cream, maybe Jeannine’s, then a hibachi dinner.",
  flag:"Tasting room and ice cream open at noon",note:["Check the timing","Melville and McConnell’s both open at noon on Tuesdays, but the sheet has lunch at home. You may want a later train, or an early lunch in town at Jeannine’s, which closes at 1pm. Only a few trains run each day, so choose the return first."],stops:[bfast,coffee,
- {lab:"Bigger activity",h:"Amtrak from Carpinteria to Santa Barbara",img:["station"],caps:["Santa Barbara station"],p:"Pacific Surfliner from 475 Linden Avenue to 209 State Street. Look up Tuesday’s times and book on Amtrak.",links:[map("Carpinteria Amtrak Station"),["Times and tickets","https://www.amtrak.com/"]]},
- {lab:"Option in town",h:"Jeannine’s",img:["jeannine1","jeannine2"],p:"Breakfast, lunch and bakery at 1 State Street, by the beach and a short walk down State Street from the station. Open 7:30am to 1pm on weekdays, so go here before Melville and McConnell’s.",links:[map("Jeannine's At the Shore, 1 State Street, Santa Barbara"),["Website","https://jeannines.com/"]]},
- {lab:"In town",h:"Melville tasting room",img:["wine1"],p:"120 State Street, Suite C, a short walk from the station. Open noon to 7pm. Phone: <a class=\"tel\" href=\"tel:+1-805-770-7952\">805-770-7952</a>.",links:[map("Melville Winery, 120 State St, Santa Barbara"),["Website","https://www.melvillewinery.com/visit"]]},
- {lab:"In town",h:"McConnell’s ice cream",img:["cone"],caps:["Example photo, not from the shop"],p:"There’s a shop in the same building as Melville, at 120 State Street, Suite B. Open noon to 10pm.",links:[map("McConnell's Fine Ice Creams, 120 State St, Santa Barbara"),["Website","https://mcconnells.com/pages/scoop-shops"]]},
- home("Lunch"),
+ {h:"Amtrak from Carpinteria to Santa Barbara",img:["station"],caps:["Santa Barbara station"],p:"Pacific Surfliner from 475 Linden Avenue to 209 State Street. Look up Tuesday’s times and book on Amtrak.",links:[map("Carpinteria Amtrak Station"),["Times and tickets","https://www.amtrak.com/"]]},
+ {h:"Jeannine’s",img:["jeannine1","jeannine2"],p:"Optional. Breakfast, lunch and bakery at 1 State Street, by the beach and a short walk down State Street from the station. Open 7:30am to 1pm on weekdays, so go here before Melville and McConnell’s.",links:[map("Jeannine's At the Shore, 1 State Street, Santa Barbara"),["Website","https://jeannines.com/"]]},
+ {h:"Melville tasting room",img:["wine1"],p:"120 State Street, Suite C, a short walk from the station. Open noon to 7pm. Phone: <a class=\"tel\" href=\"tel:+1-805-770-7952\">805-770-7952</a>.",links:[map("Melville Winery, 120 State St, Santa Barbara"),["Website","https://www.melvillewinery.com/visit"]]},
+ {h:"McConnell’s ice cream",img:["cone"],caps:["Example photo, not from the shop"],p:"There’s a shop in the same building as Melville, at 120 State Street, Suite B. Open noon to 10pm.",links:[map("McConnell's Fine Ice Creams, 120 State St, Santa Barbara"),["Website","https://mcconnells.com/pages/scoop-shops"]]},
+ home("Lunch at home"),
  nap,
  either,
- {lab:"Dinner, reserved on Toast",h:"Hibachi Steak House & Sushi Bar",img:["hibachi"],p:"502 State Street, Santa Barbara. There’s a fee for cancelling within 24 hours. Phone: <a class=\"tel\" href=\"tel:+1-805-966-6607\">805-966-6607</a>.",links:[map("Hibachi Steak House, 502 State St, Santa Barbara")]}]},
+ {h:"Dinner at Hibachi Steak House & Sushi Bar",img:["hibachi"],p:"Reserved on Toast. 502 State Street, Santa Barbara. There’s a fee for cancelling within 24 hours. Phone: <a class=\"tel\" href=\"tel:+1-805-966-6607\">805-966-6607</a>.",links:[map("Hibachi Steak House, 502 State St, Santa Barbara")]}]},
 {id:"dec-30",d:"2026-12-30",w:"Wednesday",m:"December 30",t:"Natural History Museum",img:"whale",at:SB,sum:"Natural History Museum and planetarium, seafood lunch on the pier, dinner at Ospi in Montecito.",stops:[bfast,coffee,
- {lab:"Bigger activity",h:"Santa Barbara Museum of Natural History",img:["whale"],p:"2559 Puesta del Sol. Open 10am to 5pm. Listed at $20 for adults and $15 for ages 2 to 12.",links:[map("Santa Barbara Museum of Natural History"),["Hours","https://www.sbnature.org/visit/hours"]]},
- {lab:"At the museum, 11am",h:"Planetarium show",img:[],p:"The Night Sky for Little Dippers, a 15-minute show for all ages. It’s free with museum admission. There’s no need to book ahead: the museum gives out tickets at the planetarium 20 minutes before each show, first come, first served. Be there by 10:40am, because latecomers aren’t let in.",links:[["Show times","https://sbnature.org/planetarium"]]},
- {lab:"Lunch",h:"Santa Barbara Shellfish Company",img:["shellfish"],caps:["Example photo, not from the restaurant"],p:"On the pier, 230 Stearns Wharf. Opens at 11am. Phone: <a class=\"tel\" href=\"tel:+1-805-966-6676\">805-966-6676</a>.",links:[map("Santa Barbara Shellfish Company, 230 Stearns Wharf")]},
+ {h:"Santa Barbara Museum of Natural History",img:["whale"],p:"2559 Puesta del Sol. Open 10am to 5pm. Listed at $20 for adults and $15 for ages 2 to 12.",links:[map("Santa Barbara Museum of Natural History"),["Hours","https://www.sbnature.org/visit/hours"]]},
+ {h:"11am planetarium show",img:[],p:"The Night Sky for Little Dippers, a 15-minute show for all ages. It’s free with museum admission. There’s no need to book ahead: the museum gives out tickets at the planetarium 20 minutes before each show, first come, first served. Be there by 10:40am, because latecomers aren’t let in.",links:[["Show times","https://sbnature.org/planetarium"]]},
+ {h:"Lunch at Santa Barbara Shellfish Company",img:["shellfish"],caps:["Example photo, not from the restaurant"],p:"On the pier, 230 Stearns Wharf. Opens at 11am. Phone: <a class=\"tel\" href=\"tel:+1-805-966-6676\">805-966-6676</a>.",links:[map("Santa Barbara Shellfish Company, 230 Stearns Wharf")]},
  nap,
  either,
- {lab:"Dinner, reserved",h:"Ospi Montecito",img:["ospi"],p:"Italian: handmade pasta and pizza. At The Post, 1801 East Cabrillo Boulevard, Suite F.",links:[map("Ospi Montecito, 1801 E Cabrillo Blvd"),["Website","https://ospi.com/montecito"]]}]},
+ {h:"Dinner at Ospi Montecito",img:["ospi"],p:"Reserved. Italian: handmade pasta and pizza. At The Post, 1801 East Cabrillo Boulevard, Suite F.",links:[map("Ospi Montecito, 1801 E Cabrillo Blvd"),["Website","https://ospi.com/montecito"]]}]},
 {id:"dec-31",d:"2026-12-31",w:"Thursday",m:"December 31",t:"Art museum and oysters",img:"sbma0",at:SB,sum:"Santa Barbara Museum of Art, then New Year’s Eve dinner at Clark’s Oyster Bar.",
  flag:"Museum closes early, at 3pm",stops:[bfast,coffee,
- {lab:"Bigger activity",h:"Santa Barbara Museum of Art",img:["sbma0"],p:"1130 State Street. Open 11am, closing early at 3pm for New Year’s Eve. Listed at $15 for adults, $6 for ages 6 to 17 and free under 6.",links:[map("Santa Barbara Museum of Art, 1130 State St"),["Website","https://www.sbma.net/visit"]]},
- home("Lunch"),
+ {h:"Santa Barbara Museum of Art",img:["sbma0"],p:"1130 State Street. Open 11am, closing early at 3pm for New Year’s Eve. Listed at $15 for adults, $6 for ages 6 to 17 and free under 6.",links:[map("Santa Barbara Museum of Art, 1130 State St"),["Website","https://www.sbma.net/visit"]]},
+ home("Lunch at home"),
  nap,
  either,
- {lab:"Dinner, reserved",h:"Clark’s Oyster Bar",img:["clarks"],p:"1212 Coast Village Road, Montecito. Street parking. Phone: <a class=\"tel\" href=\"tel:+1-805-974-0655\">805-974-0655</a>.",links:[map("Clark's Oyster Bar, 1212 Coast Village Rd, Montecito"),["Website","https://www.clarksoysterbar.com/"]]}]},
+ {h:"Dinner at Clark’s Oyster Bar",img:["clarks"],p:"Reserved. 1212 Coast Village Road, Montecito. Street parking. Phone: <a class=\"tel\" href=\"tel:+1-805-974-0655\">805-974-0655</a>.",links:[map("Clark's Oyster Bar, 1212 Coast Village Rd, Montecito"),["Website","https://www.clarksoysterbar.com/"]]}]},
 {id:"jan-1",d:"2027-01-01",w:"Friday",m:"January 1",t:"Bowling, maybe",img:"bowling",at:SB,sum:"Tentative bowling at Bowlero, then beach or crafts in the afternoon.",
  flag:"Dinner not decided",stops:[bfast,coffee,
- {lab:"Bigger activity, tentative",h:"Bowling at Bowlero",img:["bowling"],caps:["Example photo from Bowlero"],p:"5925 Calle Real, Goleta, just west of Santa Barbara. Its website lists New Year’s Day hours of 11am to midnight. Reserve a lane ahead. Phone: <a class=\"tel\" href=\"tel:+1-805-967-0128\">805-967-0128</a>.",links:[map("Bowlero Santa Barbara, 5925 Calle Real, Goleta"),["Reserve a lane","https://www.bowlero.com/location/bowlero-santa-barbara"]]},
- home("Lunch"),
+ {h:"Bowling at Bowlero",img:["bowling"],caps:["Example photo from Bowlero"],p:"Tentative. 5925 Calle Real, Goleta, just west of Santa Barbara. Its website lists New Year’s Day hours of 11am to midnight. Reserve a lane ahead. Phone: <a class=\"tel\" href=\"tel:+1-805-967-0128\">805-967-0128</a>.",links:[map("Bowlero Santa Barbara, 5925 Calle Real, Goleta"),["Reserve a lane","https://www.bowlero.com/location/bowlero-santa-barbara"]]},
+ home("Lunch at home"),
  nap,
  either,
- {lab:"Dinner",h:"To be decided",img:[],p:"Many restaurants close or cut hours on New Year’s Day, so book ahead or plan to eat in."}]},
-{id:"jan-2",d:"2027-01-02",w:"Saturday",m:"January 2",t:"Drive home",img:"cbeach7",at:CARP,sum:"Breakfast at home, then hit the road.",stops:[bfast,{lab:"Bigger activity",h:"Drive home",img:["cbeach7"]}]}];
+ {h:"Dinner to be decided",img:[],p:"Many restaurants close or cut hours on New Year’s Day, so book ahead or plan to eat in."}]},
+{id:"jan-2",d:"2027-01-02",w:"Saturday",m:"January 2",t:"Drive home",img:"cbeach7",at:CARP,sum:"Breakfast at home, then hit the road.",stops:[bfast,{h:"Drive home",img:["cbeach7"]}]}];
 
 const homeEl=document.getElementById("home"),detail=document.getElementById("detail"),KEY="sb-weather-v1";
 let wx=null,state="loading";
@@ -210,8 +210,8 @@ function homeView(){
 }
 function stopView(s){
  const links=s.links?`<div class="links">${s.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>`:"";
- if(s.k==="small")return`<li class="stop small${s.img.length?"":" bare"}">${s.img.length?pic(s.img[0],""):""}<div>${s.lab?`<p class="lab">${s.lab}</p>`:""}<h3>${s.h}</h3></div></li>`;
- return`<li class="stop">${s.img.length?`<div class="shots">${s.img.map((k,i)=>`<figure>${pic(k,s.h)}${s.caps?.[i]?`<figcaption>${s.caps[i]}</figcaption>`:""}</figure>`).join("")}</div>`:""}<p class="lab">${s.lab}</p><h3>${s.h}</h3>${s.p?`<p>${s.p}</p>`:""}${links}</li>`;
+ if(s.k==="small")return`<li class="stop small${s.img.length?"":" bare"}">${s.img.length?pic(s.img[0],""):""}<div><h3>${s.h}</h3></div></li>`;
+ return`<li class="stop">${s.img.length?`<div class="shots">${s.img.map((k,i)=>`<figure>${pic(k,s.h)}${s.caps?.[i]?`<figcaption>${s.caps[i]}</figcaption>`:""}</figure>`).join("")}</div>`:""}<h3>${s.h}</h3>${s.p?`<p>${s.p}</p>`:""}${links}</li>`;
 }
 function dayView(d){
  const i=DAYS.indexOf(d),p=DAYS[i-1],n=DAYS[i+1],f=forecast(d),s=f&&sky(f.code);
