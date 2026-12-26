@@ -215,12 +215,10 @@ function stopView(s){
 }
 function dayView(d){
  const i=DAYS.indexOf(d),p=DAYS[i-1],n=DAYS[i+1],f=forecast(d),s=f&&sky(f.code);
- const wu=`https://www.wunderground.com/hourly/us/ca/${d.at?"santa-barbara":"carpinteria"}/date/${d.d}`;
  return`<div class="day"><nav aria-label="Days"><div class="wrap"><button id="close">Close</button>${p?`<a href="#${p.id}">‹ ${p.w.slice(0,3)}</a>`:"<span></span>"}${n?`<a href="#${n.id}">${n.w.slice(0,3)} ›</a>`:"<span></span>"}</div></nav>
  <header class="hero">${pic(d.img,"",1)}<div class="wrap"><p>${d.w}, ${d.m}</p><h2>${d.t}</h2></div></header>
  <div class="wrap two"><section class="wx"><div class="top"><h3>${PLACES[d.at]} weather</h3>${f?`<div class="temp">${s.svg}${f.hi}° / ${f.lo}°</div>`:""}</div>
- ${f?`<p>Sunset at ${f.sun}.</p>`:`<p>${state==="loading"?"Loading weather…":"No forecast available."}</p>`}
- <a href="${wu}" target="_blank" rel="noopener">Compare on Weather Underground</a></section>
+ ${f?`<p>Sunset at ${f.sun}.</p>`:`<p>${state==="loading"?"Loading weather…":"No forecast available."}</p>`}</section>
  <section class="plan">${d.note?`<div class="alert"><h3>${d.note[0]}</h3><p>${d.note[1]}</p></div>`:""}<h2>The plan</h2><ol>${d.stops.map(x=>stopView(x)).join("")}</ol></section></div></div>`;
 }
 const current=()=>DAYS.find(x=>"#"+x.id===location.hash);
